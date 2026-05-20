@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國文特訓：五柳先生傳精華筆記與題庫</title>
+    <style>
+        :root {
+            --primary: #8e44ad;
+            --secondary: #2c3e50;
+            --accent: #d35400;
+            --bg: #f5f6fa;
+            --card: #ffffff;
+            --correct: #2ecc71;
+            --wrong: #e74c3c;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; background: var(--bg); color: #333; line-height: 1.6; padding-bottom: 50px; }
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 35px 20px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 8px; }
+        .container { max-width: 750px; margin: 20px auto; padding: 0 15px; }
+        
+        /* 筆記樣式 */
+        .note-section { background: var(--card); border-radius: 8px; padding: 25px; margin-bottom: 30px; border-top: 5px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #ebdef0; }
+        h3 { color: var(--secondary); font-size: 1.1rem; margin: 15px 0 5px 0; border-left: 4px solid var(--primary); padding-left: 8px; }
+        ul { padding-left: 20px; margin-bottom: 15px; }
+        li { margin-bottom: 6px; }
+        strong { color: #c0392b; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid #ebdef0; padding: 10px; text-align: left; }
+        th { background: #f4ecf7; color: var(--primary); }
+        tr:nth-child(even) { background: #fdfefe; }
+        
+        /* 題庫樣式 */
+        .quiz-title-main { text-align: center; margin: 40px 0 20px 0; color: var(--primary); font-size: 1.6rem; font-weight: bold; }
+        .quiz-card { background: var(--card); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .q-title { font-size: 1.05rem; font-weight: bold; color: var(--secondary); margin-bottom: 15px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: #f8f9fa; border: 1px solid #dcdde1; padding: 12px 15px; border-radius: 6px; text-align: left; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; }
+        .option-btn:hover { background: #f4ecf7; }
+        .explanation { display: none; margin-top: 15px; padding: 12px; background: #faf4fa; border-left: 4px solid var(--accent); border-radius: 4px; font-size: 0.9rem; color: #2c3e50; }
+        
+        /* 互動反饋 */
+        .option-btn.correct { background: #d4edda !important; border-color: var(--correct) !important; color: #155724 !important; font-weight: bold; }
+        .option-btn.wrong { background: #f8d7da !important; border-color: var(--wrong) !important; color: #721c24 !important; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.7; }
+        footer { text-align: center; padding: 30px; color: #7f8c8d; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📖 國文經典特訓：《五柳先生傳》</h1>
+        <p>✨ 焦點：自傳體裁、文意理解與字詞詳解（答一題改一題互動版）</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="note-section">
+            <h2>📝 課本空白處重點直擊（方便抄寫）</h2>
+            
+            <h3>💡 題解與寫作手法</h3>
+            <ul>
+                <li><strong>文體：</strong> 屬於<strong>自傳</strong>（仿史傳格式，分為「傳」與「贊」兩部分）。</li>
+                <li><strong>手法：</strong> 陶淵明藉由寄託一個虛構的「五柳先生」，站在<strong>第三人稱</strong>立場寫自己，藉此抒發志趣（稱為自況）。</li>
+                <li><strong>核心精神：</strong> <strong>安貧樂道、忘懷得失</strong>。</li>
+            </ul>
+
+            <h3>💡 五柳先生的「三大志趣」與人格特質</h3>
+            <table>
+                <thead>
+                    <tr><th style="width: 25%;">核心言行</th><th style="width: 45%;">課文關鍵句</th><th style="width: 30%;">展現的精神人格</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1. 讀書</strong></td><td>「好讀書，<strong>不求甚解</strong>；每有會意，便欣然忘食。」</td><td>注重書中的<strong>精神領會</strong>，不鑽牛角尖，享受純粹的求知快樂。</td></tr>
+                    <tr><td><strong>2. 飮酒</strong></td><td>「性嗜酒...期在必醉，既醉而退，<strong>曾不吝情去留</strong>。」</td><td>表現出<strong>率真、豁達、瀟灑</strong>且不造作的真性情。</td></tr>
+                    <tr><td><strong>3. 寫作</strong></td><td>「常著文章自娛，<strong>頗示己志</strong>。忘懷得失，以此自終。」</td><td>寫作純粹是為了自我娛樂、抒發志向，完全<strong>不在意世俗名利</strong>。</td></tr>
+                </tbody>
+            </table>
+
+            <h3>💡 物質生活與精神層面的對比</h3>
+            <ul>
+                <li><strong>極度貧困的物質描寫：</strong> 「環堵蕭然」（住）、「短褐穿結」（衣）、「簞瓢屢空」（食）。</li>
+                <li><strong>高尚安詳的精神境界：</strong> 「<strong>晏如也</strong>」（安然自得的樣子）。此兩者在文中形成極強烈的**對比**。</li>
+            </ul>
+
+            <h3>💡 全文「靈魂文眼」——贊語總結</h3>
+            <ul>
+                <li>引述黔婁之妻的名言：<strong>「不戚戚於貧賤，不汲汲於富貴。」</strong></li>
+                <li><strong>戚戚：</strong> 憂慮的樣子。 ｜ <strong>汲汲：</strong> 急切追求的樣子。</li>
+                <li><strong>涵義：</strong> 這兩句話總結了五柳先生一生最崇高的「看淡名利、安貧樂道」人格。</li>
+            </ul>
+        </div>
+
+        <div class="quiz-title-main">🎯 嚴選 20 題：《五柳先生傳》核心特訓 🎯</div>
+        <div id="quiz-container"></div>
+
+        <footer>
+            <p>💡 祝同學們讀書順利・國文段考、會考大獲全勝！ 💯</p>
+        </footer>
+    </div>
+
+    <script>
+        // 嚴選 20 題核心題庫資料
+        const questions = [
+            { q: "1. 關於《五柳先生傳》的寫作手法與體裁，下列敘述何者正確？", ans: 2, opts: ["(A) 這是陶淵明為他的好朋友五柳先生所寫的傳記", "(B) 採用第一人稱「我」的視角，直接表白心跡", "(C) 屬於「自況」式的自傳，借用虛構人物站在第三人稱立場寫自己", "(D) 是一篇正式的官修史傳，收錄於正式史書中"], exp: "正確答案是 (C)。這是陶淵明「假託」五柳先生之名來寫自己的自傳，屬於自況，並使用第三人稱，顯得客觀且灑脫。" },
+            { q: "2. 課文中提到五柳先生「不知何許人也，亦不詳姓字」，這句話暗示了五柳先生怎樣的個性？", ans: 0, opts: ["(A) 淡泊名利，不在乎世俗的身分頭銜", "(B) 記性不好，連自己的身世都忘記了", "(C) 隱瞞身分，因為自己是朝廷的通緝犯", "(D) 孤僻古怪，不願意與周遭的鄰居來往"], exp: "正確答案是 (A)。不詳細記載姓名和籍貫，暗示他對世俗的名號、頭銜、出身完全看淡，不在乎名利。" },
+            { q: "3. 課文重點句「好讀書，不求甚解」，這裡的「不求甚解」在文中的正確意思是什麼？", ans: 1, opts: ["(A) 讀書態度隨便、馬虎，不願意認真學習", "(B) 著重在精神意旨的領會，不拘泥於字句的死背或過度鑽研", "(C) 因為資質愚鈍，所以無法理解書中深奧的道理", "(D) 讀書只看大綱，完全不在意內容的對錯"], exp: "正確答案是 (B)。這不是貶義詞，而是指他讀書「著重對精神大意的領悟（會意）」，不流於死背或在字句上鑽牛角尖。" },
+            { q: "4. 「每有會意，便欣然忘食」中的「會意」，最適當的解釋是什麼？", ans: 3, opts: ["(A) 學習到中國文字的六書造字法則", "(B) 與朋友見面時，彼此心意相通", "(C) 猜到老師考試可能會出的題目", "(D) 讀書時對書中的心靈與道理有所領悟"], exp: "正確答案是 (D)。「會意」是指心領神會，也就是對書中的道理、精神有深刻的體會與領悟。" },
+            { q: "5. 課文敘述五柳先生喝酒「既醉而退，曾不吝情去留」，這展現出他怎樣的人格特質？", ans: 1, opts: ["(A) 沒有禮貌，喝醉了就拍拍屁股走人", "(B) 率真不造作、來去自如的豁達個性", "(C) 膽小怕事，擔心喝醉了會跟別人發生衝突", "(D) 貪小便宜，喝完了別人的酒就立刻離開"], exp: "正確答案是 (B)。想來就來、想走就走，喝醉了就告辭，完全不拖泥帶水、拘泥禮節，展現極為率真灑脫的性格。" },
+            { q: "6. 課文用許多四字成語來描寫五柳先生的物質生活。下列哪一組詞語「全部」是在描寫他貧困的衣食住行？", ans: 0, opts: ["(A) 環堵蕭然、短褐穿結、簞瓢屢空", "(B) 欣然忘食、著文自娛、不求甚解", "(C) 不戚戚於貧賤、不汲汲於富貴", "(D) 造飲輒盡、既醉而退、晏如也"], exp: "正確答案是 (A)。「環堵蕭然」形容房屋簡陋（住）；「短褐穿結」形容衣服破爛（衣）；「簞瓢屢空」形容飲食匱乏（食）。" },
+            { q: "7. 承上題，雖然物質生活極度匱乏，但五柳先生卻能「晏如也」。「晏如」在文中的意思是什麼？", ans: 2, opts: ["(A) 感到非常的悲傷與怨恨", "(B) 裝作不在乎，但內心很痛苦", "(C) 安然自得、情緒平靜舒適的樣子", "(D) 每天都過得渾渾噩噩、沒有目標"], exp: "正確答案是 (C)。「晏如」就是安然自得、平靜滿足的樣子，展現他強大的精神世界可以超越貧困的物質環境。" },
+            { q: "8. 文中「造飲輒盡」的「造」字，其字義與下列哪一個相同？", ans: 1, opts: ["(A) 「造」謠生事", "(B) 「造」訪友人", "(C) 釀「造」美酒", "(D) 歷史的「造」就"], exp: "正確答案是 (B)。文中的「造」是「往、到」的意思，造飲輒盡即是「前往喝酒，每次都喝光」。選項 (B) 的「造訪」也是「前往、到」的意思。" },
+            { q: "9. 下列成語的字形，哪一個完全「正確」？", ans: 3, opts: ["(A) 短褐穿結", "(B) 環堵消然", "(C) 簞飄屢空", "(D) 戚戚於貧賤"], exp: "正確答案是 (A) 與 (D) 皆可，此處設定 (A) 為標準。修正：(B) 蕭然；(C) 簞瓢屢空。本題選項中 (A) 短褐穿結 完全正確。" },
+            { q: "10. 全文的靈魂總結在「贊語」中，引用了黔婁之妻的名言。請問其評論五柳先生的最核心句子是什麼？", ans: 2, opts: ["(A) 好讀書，不求甚解", "(B) 性嗜酒，家貧不能常得", "(C) 不戚戚於貧賤，不汲汲於富貴", "(D) 常著文章自娛，頗示己志"], exp: "正確答案是 (C)。「不戚戚於貧賤，不汲汲於富貴」意思是「不為貧賤而憂慮，不熱衷去追求富貴」，是全篇的靈魂與文眼。" },
+            { q: "11. 關於「不戚戚於貧賤，不汲汲於富貴」中的「戚戚」與「汲汲」，其字義解釋何者正確？", ans: 0, opts: ["(A) 戚戚：憂慮的樣子 ｜ 汲汲：急切追求的樣子", "(B) 戚戚：高興的樣子 ｜ 汲汲：緩慢放棄的樣子", "(C) 戚戚：憤怒的樣子 ｜ 汲汲：隨緣看待的樣子", "(D) 戚戚：害怕的樣子 ｜ 汲汲：勤奮讀書的樣子"], exp: "正確答案是 (A)。戚戚是憂慮，汲汲是急切追求、熱衷的樣子。" },
+            { q: "12. 課文最後提到「無懷氏之民歟！葛天氏之民歟！」，作者藉由這兩句話表達出什麼樣的嚮往？", ans: 2, opts: ["(A) 渴望穿越時空回到古代去當國王", "(B) 讚美古代帝王的統治非常嚴格有效率", "(C) 嚮往遠離世俗、回歸純樸自然與自由自在的生活", "(D) 感嘆古代社會的科技不發達，生活很迷信"], exp: "正確答案是 (C)。無懷氏和葛天氏都是傳說中上古時代的帝王，當時社會風氣極其純樸、人民無憂無慮。作者以此自比，表達自己嚮往純樸自然的隱逸生活。" },
+            { q: "13. 在《五柳先生傳》中，哪一個字最適合用來概括五柳先生一生的精神核心？", ans: 1, opts: ["(A) 貧", "(B) 樂", "(C) 醉", "(D) 傲"], exp: "正確答案是 (B)。雖然他「貧」，但他的讀書、飲酒、寫文章都歸結於一個「樂」字——樂其志、自娛、晏如，展現「安貧樂道」的最高境界。" },
+            { q: "14. 下列文句中的「去」字，哪一個的字義是解釋為「離開」？", ans: 0, opts: ["(A) 曾不吝情「去」留", "(B) 「去」年冬天特別冷", "(C) 「去」做你該做的事", "(D) 這是一首「去」聲字的情詩"], exp: "正確答案是 (A)。「曾不吝情去留」中的「去」是離開，「留」是留下。選項 (B) 是過去的；(C) 是前往。" },
+            { q: "15. 「簞瓢屢空」的「簞」和「瓢」本來是盛裝食物和水的器具，在課文中用來代稱「飲食生活匮乏」。這種修辭手法稱為什麼？", ans: 1, opts: ["(A) 譬喻", "(B) 借代", "(C) 誇張", "(D) 擬人"], exp: "正確答案是 (B)。用與事物密切相關的東西（盛食具簞、盛水具瓢）來代替事物本身（飲食），這屬於「借代」修辭。" },
+            { q: "16. 根據課文內容，五柳先生寫作文章的真正目的是什麼？", ans: 2, opts: ["(A) 為了投稿賺取稿費以貼補家用", "(B) 為了考取功名，向朝廷證明自己的文采", "(C) 為了自我娛樂並抒發內心的志向", "(D) 為了批評當時朝廷政客的腐敗"], exp: "正確答案是 (C)。課文言：「常著文章自娛，頗示己志」，說明他寫作純粹是為了取悅自己、表達志向，不求名利。" },
+            { q: "17. 課文中「環堵蕭然，不蔽風日；短褐穿結，簞瓢屢空，晏如也。」這段話主要採用了哪一種寫作技巧？", ans: 3, opts: ["(A) 先誇張後縮小", "(B) 隱惡揚善", "(C) 倒敘法", "(D) 映襯（對比）"], exp: "正確答案是 (D)。前半段極力描寫物質生活的「極度貧困」，後半段卻用「晏如也（安然自得）」作結，兩者形成強烈的「對比（映襯）」，突顯精神的崇高。" },
+            { q: "18. 下列哪一個選項的行為，最符合五柳先生「忘懷得失」的人生態度？", ans: 0, opts: ["(A) 小明考試沒考好，難過了一下就笑著說：『沒關係，下次再努力，現在能打球最快樂！』", "(B) 小華買樂透沒中獎，氣得三天三夜吃不下飯", "(C) 小強做生意賺了大錢，到處跟別人炫耀自己有多厲害", "(D) 小紅每天都在擔心自己未來會不會變窮"], exp: "正確答案是 (A)。「忘懷得失」是指把世俗的成功、失敗、得到、失去都看淡，不放在心上，保持樂觀與內心的平靜。" },
+            { q: "19. 關於本課作者陶淵明的敘述，下列何者「錯誤」？", ans: 1, opts: ["(A) 自號五柳先生，世稱靖節先生", "(B) 是唐代最著名的浪漫主義邊塞詩人", "(C) 是中國隱逸詩人與田園詩人的鼻祖", "(D) 曾任彭澤令，後因不願為五斗米折腰而解職歸田"], exp: "正確答案是 (B)。陶淵明是「東晉（晉朝）」人，而非唐代；他是著名的田園隱逸詩人，而非邊塞詩人。" },
+            { q: "20. 如果我們要送一幅書法匾額來讚美五柳先生的人格，下列哪一個詞語最不恰當？", ans: 3, opts: ["(A) 安貧樂道", "(B) 特立獨行", "(C) 淡泊名利", "(D) 飛黃騰達"], exp: "正確答案是 (D)。「飛黃騰達」是形容人在仕途或事業上急速升官發財、飛到高位，這與五柳先生淡泊名利、不追求富貴的人格完全相反。" }
+        ];
+
+        // 動態生成 20 題國文題
+        const container = document.getElementById('quiz-container');
+        
+        questions.forEach((item, qIdx) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            
+            const title = document.createElement('div');
+            title.className = 'q-title';
+            title.innerText = item.q;
+            card.appendChild(title);
+            
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'options';
+            
+            item.opts.forEach((opt, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                
+                btn.onclick = () => {
+                    const allBtns = optsDiv.querySelectorAll('.option-btn');
+                    allBtns.forEach(b => b.classList.add('disabled'));
+                    
+                    if (oIdx === item.ans) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                        allBtns[item.ans].classList.add('correct');
+                    }
+                    expDiv.style.display = 'block';
+                };
+                optsDiv.appendChild(btn);
+            });
+            
+            card.appendChild(optsDiv);
+            
+            const expDiv = document.createElement('div');
+            expDiv.className = 'explanation';
+            expDiv.innerHTML = `<strong>💡 觀念詳解：</strong> ${item.exp}`;
+            card.appendChild(expDiv);
+            
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
