@@ -11,7 +11,7 @@
     
     <link rel="apple-touch-icon" href="logo.png">
     
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22ST%20NOTES%22,%22short_name%22:%22ST%20NOTES%22,%22start_url%22:%22/stnotes/index.html%22,%22id%22:%22/stnotes/%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f8fafc%22,%22theme_color%22:%22%232d5fa7%22,%22icons%22:[{%22src%22:%22logo.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22ST%20NOTES%22,%22short_name%22:%22ST%20NOTES%22,%22start_url%22:%22./index.html%22,%22id%22:%22./%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f8fafc%22,%22theme_color%22:%22%232d5fa7%22,%22icons%22:[{%22src%22:%22logo.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
 
     <style>
         :root { 
@@ -224,7 +224,6 @@
 
 <script>
     const GITHUB_USER = 'jacobfrogjacob-dotcom';
-    // 精準修正專案名稱為 stnotes
     const GITHUB_REPO = 'stnotes'; 
 
     function checkAdmin() {
@@ -248,7 +247,7 @@
                 .filter(file => file.name.endsWith('.html') && file.name !== 'index.html')
                 .map(file => ({
                     name: file.name.replace('.html', ''), 
-                    path: file.name
+                    path: './' + file.name
                 }));
 
             renderNotes(allNotes);
@@ -271,7 +270,7 @@
                 <div class="note-desc">點擊按鈕即可線上閱讀或分享</div>
                 <div class="actions">
                     <a href="${note.path}" class="btn btn-view">👀 閱讀</a>
-                    <button onclick="shareNote('${note.name}', '${window.location.href}${note.path}')" class="btn btn-share">🔗 分享</button>
+                    <button onclick="shareNote('${note.name}', '${window.location.href}${note.path.replace('./','')}')" class="btn btn-share">🔗 分享</button>
                 </div>
             </div>
         `).join('');
@@ -295,14 +294,15 @@
 
     fetchNotes();
 
+    // 完美適配 Vercel 的快取設定
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             const swCode = `
-                const CACHE_NAME = 'st-pwa-stnotes-v1';
+                const CACHE_NAME = 'st-vercel-v1';
                 const ASSETS = [
-                    '/stnotes/',
-                    '/stnotes/index.html',
-                    '/stnotes/logo.png'
+                    './',
+                    './index.html',
+                    './logo.png'
                 ];
                 self.addEventListener('install', e => {
                     e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
@@ -313,10 +313,11 @@
             `;
             const blob = new Blob([swCode], { type: 'application/javascript' });
             const swUrl = URL.createObjectURL(blob);
-            navigator.serviceWorker.register(swUrl, { scope: '/stnotes/' });
+            navigator.serviceWorker.register(swUrl, { scope: './' });
         });
     }
 </script>
 
 </body>
 </html>
+>
